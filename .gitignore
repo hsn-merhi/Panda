@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+
+# Installed packages
+node_modules/
+packages/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+appsettings.*.local.json
+.claude/settings.local.json
+
+# DbCompare saved results and scripts: contain real database rows
+App_Data/
