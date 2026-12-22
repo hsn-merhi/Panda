@@ -1,0 +1,61 @@
+@using DiffPlex.DiffBuilder.Model
+@using Microsoft.AspNetCore.Html
+@model Panda.Models.ViewModels.DiffViewModel
+
+@functions {
+    // Built in code so that no template whitespace ends up inside a line.
+    IHtmlContent Line(DiffPiece line)
+    {
+        var html = new HtmlContentBuilder();
+        if (line.Type != ChangeType.Modified || line.SubPieces.Count == 0)
+        {
+            html.Append(line.Text ?? "");
+            return html;
+        }
+
+        foreach (var piece in line.SubPieces.Where(piece => piece.Text is not null))
+        {
+            var changed = piece.Type != ChangeType.Unchanged;
+            if (changed) html.AppendHtml("<mark>");
+            html.Append(piece.Text!);
+            if (changed) html.AppendHtml("</mark>");
+        }
+        return html;
+    }
+
+    string Css(DiffPiece line) => line.Type switch
+    {
+        ChangeType.Deleted => "del",
+        ChangeType.Inserted => "add",
+        ChangeType.Modified => "mod",
+        ChangeType.Imaginary => "none",
+        _ => ""
+    };
+}
+
+@if (Model.Item.Note is not null)
+{
+    <p class="message warning">@Model.Item.Note</p>
+}
+@if (Model.Diff is { } diff)
+{
+    <table class="diff">
+        <colgroup><col class="num"><col><col class="num"><col></colgroup>
+        <thead>
+            <tr><th></th><th>Alpha</th><th></th><th>Beta</th></tr>
+        </thead>
+        <tbody>
+            @for (var i = 0; i < Math.Max(diff.OldText.Lines.Count, diff.NewText.Lines.Count); i++)
+            {
+                var left = i < diff.OldText.Lines.Count ? diff.OldText.Lines[i] : new DiffPiece();
+                var right = i < diff.NewText.Lines.Count ? diff.NewText.Lines[i] : new DiffPiece();
+                <tr>
+                    <td class="num">@left.Position</td>
+                    <td class="@Css(left)">@Line(left)</td>
+                    <td class="num">@right.Position</td>
+                    <td class="@Css(right)">@Line(right)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

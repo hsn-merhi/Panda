@@ -1,0 +1,52 @@
+<dialog id="connection-dialog" class="dialog" aria-label="Connection">
+    <form autocomplete="off" novalidate>
+        <div class="pane-head tabs">
+            <button type="button" class="tab" data-tab="paste">Paste</button>
+            <button type="button" class="tab" data-tab="form">Form</button>
+        </div>
+        <div class="dialog-body">
+            <label class="field">Name <input name="name"></label>
+
+            <div data-view="paste">
+                <label class="field stacked">Connection string
+                    <textarea name="connectionString" rows="6" spellcheck="false"></textarea>
+                </label>
+                <p class="hint">A saved password is not shown. Leave it out to keep it.</p>
+            </div>
+
+            <div data-view="form">
+                <label class="field">Server <input name="server"></label>
+                <label class="field">Database <input name="database"></label>
+                <label class="field">Authentication
+                    <select name="authentication">
+                        <option value="sql">SQL login</option>
+                        <option value="windows">Windows</option>
+                    </select>
+                </label>
+                <label class="field" data-sql>User <input name="user"></label>
+                <label class="field" data-sql>Password <input name="password" type="password" autocomplete="new-password"></label>
+                <div class="checks">
+                    <label><input type="checkbox" name="encrypt"> Encrypt</label>
+                    <label><input type="checkbox" name="trustServerCertificate"> Trust server certificate</label>
+                </div>
+            </div>
+
+            <p class="message" data-role="message" role="status" hidden></p>
+        </div>
+        <div class="dialog-foot">
+            <button type="button" class="icon-btn" data-action="test" title="Test connection" aria-label="Test connection"><i class="bi bi-plug"></i></button>
+            <button type="submit" class="icon-btn" title="Save" aria-label="Save"><i class="bi bi-floppy"></i></button>
+            <button type="button" class="icon-btn" data-action="close" title="Close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="remove-dialog" class="dialog" aria-labelledby="remove-question">
+    <form method="dialog">
+        <div class="dialog-body"><p id="remove-question"></p></div>
+        <div class="dialog-foot">
+            <button class="icon-btn" value="remove" title="Remove" aria-label="Remove"><i class="bi bi-trash"></i></button>
+            <button class="icon-btn" value="keep" title="Keep" aria-label="Keep" autofocus><i class="bi bi-x-lg"></i></button>
+        </div>
+    </form>
+</dialog>

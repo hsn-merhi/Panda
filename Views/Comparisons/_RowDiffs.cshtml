@@ -1,0 +1,92 @@
+@using System.Text.Json
+@using Panda.Models
+@using Panda.Services
+@model Panda.Models.ViewModels.RowsViewModel
+
+@functions {
+    const int Longest = 500;
+
+    static Dictionary<string, string>? Values(string? json) =>
+        json is null ? null : JsonSerializer.Deserialize<Dictionary<string, string>>(json);
+
+    static string Short(string literal)
+    {
+        var text = SqlLiteral.Display(literal);
+        return text.Length > Longest ? text[..Longest] + "…" : text;
+    }
+}
+
+@{
+    var item = Model.Item;
+    var compared = item.IdenticalRows is not null;
+}
+
+@if (item.Note is not null)
+{
+    <p class="message warning">@item.Note</p>
+}
+
+@if (item.Status is ItemStatus.AlphaOnly or ItemStatus.BetaOnly)
+{
+    var side = item.Status == ItemStatus.AlphaOnly ? "Alpha" : "Beta";
+    var count = item.Status == ItemStatus.AlphaOnly ? item.AlphaOnlyRows : item.BetaOnlyRows;
+    <p class="empty">This table is only in @side. Rows: @(count?.ToString("N0") ?? "unknown").</p>
+}
+else if (compared)
+{
+    <div class="row-bar">
+        <button type="button" class="chip" data-rows="" aria-pressed="@(Model.Filter is null ? "true" : "false")">All @((item.DifferentRows + item.AlphaOnlyRows + item.BetaOnlyRows)?.ToString("N0"))</button>
+        <button type="button" class="chip status different" data-rows="different" aria-pressed="@(Model.Filter == ItemStatus.Different ? "true" : "false")">Different @item.DifferentRows?.ToString("N0")</button>
+        <button type="button" class="chip status alpha" data-rows="alphaOnly" aria-pressed="@(Model.Filter == ItemStatus.AlphaOnly ? "true" : "false")">Only in Alpha @item.AlphaOnlyRows?.ToString("N0")</button>
+        <button type="button" class="chip status beta" data-rows="betaOnly" aria-pressed="@(Model.Filter == ItemStatus.BetaOnly ? "true" : "false")">Only in Beta @item.BetaOnlyRows?.ToString("N0")</button>
+        <span class="status identical">Identical @item.IdenticalRows?.ToString("N0")</span>
+        <span class="pager">
+            <button type="button" class="icon-btn" data-page="@(Model.Page - 1)" title="Previous page" aria-label="Previous page" disabled="@(Model.Page <= 1)"><i class="bi bi-chevron-left"></i></button>
+            @Model.Page / @Model.Pages
+            <button type="button" class="icon-btn" data-page="@(Model.Page + 1)" title="Next page" aria-label="Next page" disabled="@(Model.Page >= Model.Pages)"><i class="bi bi-chevron-right"></i></button>
+        </span>
+    </div>
+
+    @if (Model.Rows.Count == 0)
+    {
+        <p class="empty">No differing rows to show.</p>
+    }
+    else
+    {
+        var columns = Values(Model.Rows[0].AlphaJson ?? Model.Rows[0].BetaJson)!.Keys.ToList();
+        <div class="grid-scroll">
+            <table class="grid">
+                <thead>
+                    <tr>
+                        <th></th>
+                        @foreach (var column in columns)
+                        {
+                            <th>@column</th>
+                        }
+                    </tr>
+                </thead>
+                @foreach (var row in Model.Rows)
+                {
+                    var alpha = Values(row.AlphaJson);
+                    var beta = Values(row.BetaJson);
+                    <tbody>
+                        @foreach (var (values, mark, css) in new[] { (alpha, "α", "alpha"), (beta, "β", "beta") })
+                        {
+                            if (values is null) { continue; }
+                            <tr>
+                                <th class="status @css">@mark</th>
+                                @foreach (var column in columns)
+                                {
+                                    var value = values.GetValueOrDefault(column, "NULL");
+                                    var changed = alpha is not null && beta is not null
+                                        && alpha.GetValueOrDefault(column) != beta.GetValueOrDefault(column);
+                                    <td class="@(changed ? "mod" : "") @(value == "NULL" ? "null" : "")">@Short(value)</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+        </div>
+    }
+}

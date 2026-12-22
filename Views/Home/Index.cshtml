@@ -1,0 +1,52 @@
+<div class="connections">
+    <partial name="_ConnectionPanel" model='"Alpha"' />
+    <partial name="_ConnectionPanel" model='"Beta"' />
+</div>
+
+<partial name="_ConnectionDialog" />
+<partial name="_TablesDialog" />
+<partial name="_HistoryList" />
+<partial name="~/Views/Export/_ExportDialog.cshtml" />
+
+<section class="panel options" aria-label="Compare options">
+    <label><input type="checkbox" id="procedures" checked> Procedures</label>
+    <label><input type="checkbox" id="structure" checked> Structure</label>
+    <label><input type="checkbox" id="data" checked> Data</label>
+    <button type="button" class="icon-btn" id="choose-tables" title="Choose tables for data" aria-label="Choose tables for data" disabled><i class="bi bi-list-check"></i></button>
+    <label><input type="checkbox" id="ignore-whitespace" checked> Ignore whitespace and comments</label>
+    <button type="button" class="icon-btn" id="run" title="Compare" aria-label="Compare" disabled><i class="bi bi-play-fill"></i></button>
+    <button type="button" class="icon-btn" id="cancel" title="Cancel" aria-label="Cancel" disabled><i class="bi bi-stop-fill"></i></button>
+    <span class="message" id="progress" role="status"></span>
+</section>
+
+<div class="results">
+    <section class="panel pane" aria-label="Results">
+        <div class="pane-head tabs">
+            <button type="button" class="tab active" data-kind="procedure" aria-pressed="true">Procedures</button>
+            <button type="button" class="tab" data-kind="table" aria-pressed="false">Tables</button>
+            <button type="button" class="tab" data-kind="data" aria-pressed="false">Data</button>
+        </div>
+        <div class="pane-head">
+            <input type="checkbox" id="tick-all" title="Tick all shown" aria-label="Tick all shown" disabled>
+            <button type="button" class="icon-btn status identical" data-status="identical" title="Identical" aria-label="Show identical" aria-pressed="false" disabled><i class="bi bi-check-circle"></i> <span>0</span></button>
+            <button type="button" class="icon-btn status alpha" data-status="alphaOnly" title="Only in Alpha" aria-label="Show only in Alpha" aria-pressed="false" disabled>α <span>0</span></button>
+            <button type="button" class="icon-btn status beta" data-status="betaOnly" title="Only in Beta" aria-label="Show only in Beta" aria-pressed="false" disabled>β <span>0</span></button>
+            <button type="button" class="icon-btn status different" data-status="different" title="Different" aria-label="Show different" aria-pressed="false" disabled><i class="bi bi-exclude"></i> <span>0</span></button>
+            <button type="button" class="icon-btn status skipped" data-status="notCompared" title="Not compared" aria-label="Show not compared" aria-pressed="false" disabled><i class="bi bi-slash-circle"></i> <span>0</span></button>
+            <input type="search" class="search" id="search" placeholder="Search by name" aria-label="Search by name" disabled>
+        </div>
+        <div class="pane-body" id="items">
+            <p class="empty">No results yet.</p>
+        </div>
+    </section>
+
+    <section class="panel pane" aria-label="Differences">
+        <div class="pane-head">
+            <span class="title" id="diff-title">Differences</span>
+            <button type="button" class="icon-btn" id="export" title="Export script of the ticked items, or of the one shown" aria-label="Export script" disabled><i class="bi bi-filetype-sql"></i></button>
+        </div>
+        <div class="pane-body" id="diff">
+            <p class="empty">Select an item to see its differences.</p>
+        </div>
+    </section>
+</div>

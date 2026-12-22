@@ -1,0 +1,26 @@
+<dialog id="export-dialog" class="dialog wide" aria-label="Export script">
+    <div class="dialog-column">
+        <div class="pane-head">
+            <label>Source
+                <select id="export-source">
+                    <option value="alpha">Alpha</option>
+                    <option value="beta">Beta</option>
+                </select>
+            </label>
+            <label data-role="mode-field">Data
+                <select id="export-mode">
+                    <option value="insert">Insert</option>
+                    <option value="insertIfNotExists">Insert if not exists</option>
+                    <option value="insertOrUpdate">Insert or update</option>
+                    <option value="deleteThenInsert">Delete then insert</option>
+                </select>
+            </label>
+            <span class="title" data-role="summary"></span>
+            <button type="button" class="icon-btn" data-action="copy" title="Copy" aria-label="Copy" disabled><i class="bi bi-copy"></i></button>
+            <button type="button" class="icon-btn" data-action="download" title="Download" aria-label="Download" disabled><i class="bi bi-download"></i></button>
+            <button type="button" class="icon-btn" data-action="close" title="Close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <p class="message" data-role="message" role="status" hidden></p>
+        <pre class="script" tabindex="0"></pre>
+    </div>
+</dialog>

@@ -1,0 +1,11 @@
+@model string
+
+<section class="panel connection" data-side="@Model" aria-label="@Model connection">
+    <label for="connection-@Model.ToLower()">@Model</label>
+    <select id="connection-@Model.ToLower()" data-role="select" disabled></select>
+    <button type="button" class="icon-btn" data-action="add" title="Add connection" aria-label="Add @Model connection"><i class="bi bi-plus-lg"></i></button>
+    <button type="button" class="icon-btn" data-action="edit" title="Edit connection" aria-label="Edit @Model connection" disabled><i class="bi bi-pencil"></i></button>
+    <button type="button" class="icon-btn" data-action="remove" title="Remove connection" aria-label="Remove @Model connection" disabled><i class="bi bi-trash"></i></button>
+    <button type="button" class="icon-btn" data-action="test" title="Test connection" aria-label="Test @Model connection" disabled><i class="bi bi-plug"></i></button>
+    <p class="message" data-role="message" role="status" hidden></p>
+</section>

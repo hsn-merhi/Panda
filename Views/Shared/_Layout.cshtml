@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panda</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>">
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+    <header class="topbar">
+        <span class="brand">🐼 Panda</span>
+        <button type="button" class="icon-btn" id="history" title="History" aria-label="History" disabled><i class="bi bi-clock-history"></i></button>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    @Html.AntiForgeryToken()
+    <script type="module" src="~/js/compare.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/connections.js" asp-append-version="true"></script>
+</body>
+</html>
